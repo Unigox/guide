@@ -10,3 +10,19 @@ The public source for [guide.unigox.com](https://guide.unigox.com). This is the 
 4. Open a pull request and check the rendered article, images and links before merging. Changes to this public repository, including draft PRs, are visible to everyone.
 
 The existing GitBook site stays live during migration. A source change here does not edit the GitBook space or change DNS.
+
+## Preview and verify
+
+Use Git, Bash, Node 24 and npm. From the repository root, choose a fresh directory:
+
+```sh
+preview=$(mktemp -d)
+bash scripts/verify.sh "$preview/renderer"
+node "$preview/renderer/site/server/index.mjs" "$preview/renderer/site/out"
+```
+
+Use the local address printed by the server. Stop with Ctrl+C. The build always uses a new directory, so uncommitted changes to the articles are included without editing the original files. Use a fresh path for the next build.
+
+The same script runs on pull requests and pushes to `main`. It checks out the public `api-guides` renderer at the exact revision in [scripts/verify.sh](scripts/verify.sh), stages the Guide articles there, checks links against both inventories, and builds only the Guide. The Actions artifact contains the static site; preview it with the matching reviewed server. The Guide does not deploy Developers or the main website.
+
+To pick up a shared layout or renderer update, test its exact commit here and update the pin in a reviewed PR. Do not follow a moving branch. Keep API changes in [the Developers repository](https://github.com/Unigox/api-guides).
