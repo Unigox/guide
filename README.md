@@ -26,3 +26,7 @@ Use the local address printed by the server. Stop with Ctrl+C. The build always 
 The same script runs on pull requests and pushes to `main`. It checks out the public `api-guides` renderer at the exact revision in [scripts/verify.sh](scripts/verify.sh), stages the Guide articles there, checks links against both inventories, and builds only the Guide. The Actions artifact contains the static site; preview it with the matching reviewed server. The Guide does not deploy Developers or the main website.
 
 To pick up a shared layout or renderer update, test its exact commit here and update the pin in a reviewed PR. Do not follow a moving branch. Keep API changes in [the Developers repository](https://github.com/Unigox/api-guides).
+
+## Publication
+
+PRs produce previews only. After the checks pass on `main`, Actions publishes a static `site.tar.gz` under `docs-<commit>` as a GitHub prerelease. It contains only the Guide export. The hosting service deploys the current main revision, not a moving renderer branch. The previous working site stays available on build failure. Check [revision.txt](https://guide.unigox.com/revision.txt) against the full commit SHA. Retry from **Actions → Build product guide** on main. The server runtime is deployed separately; no server or GitBook credentials are needed here.
